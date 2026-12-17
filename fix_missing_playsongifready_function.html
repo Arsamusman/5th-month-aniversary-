@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Months of Us — Ajar & Arsam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Elegant Serif & Soft Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF6F0',
+                        cream: '#F3ECE2',
+                        parchment: '#EFE5D6',
+                        burgundy: '#6B2737',
+                        roseDeep: '#8A3B4C',
+                        roseSoft: '#C89B9B',
+                        ink: '#3A2E2B',
+                        inkLight: '#6E5B56',
+                        gold: '#C49A6C'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base serene diary paper feel */
+        body {
+            background-color: #FAF6F0;
+            color: #3A2E2B;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(#E8DEC9 0.6px, transparent 0.6px);
+            background-size: 24px 24px;
+        }
+
+        /* Subtle paper grain overlay */
+        .paper-card {
+            background: linear-gradient(145deg, #FFFDF9 0%, #F7F1E8 100%);
+            box-shadow: 0 20px 50px rgba(107, 39, 55, 0.08), 0 4px 12px rgba(58, 46, 43, 0.04);
+            border: 1px solid rgba(196, 154, 108, 0.25);
+        }
+
+        /* Envelope Wax Seal Button */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #9E4257, #6B2737 70%, #4A1824 100%);
+            box-shadow: 0 8px 20px rgba(107, 39, 55, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 12px 28px rgba(107, 39, 55, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.3);
+        }
+        .wax-seal:active {
+            transform: scale(0.97);
+        }
+
+        /* Smooth Fade & Rise Transitions */
+        .screen-transition {
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hidden-screen {
+            opacity: 0;
+            transform: translateY(18px);
+            pointer-events: none;
+            position: absolute;
+            visibility: hidden;
+        }
+        .active-screen {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            position: relative;
+            visibility: visible;
+        }
+
+        /* Gentle ambient breathing glow */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        /* Subtle Envelope Flap Visual */
+        .envelope-flap {
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            background: linear-gradient(180deg, #EFE5D6 0%, #E5D7C3 100%);
+        }
+
+        /* Floating Canvas Background */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C7B8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative selection:bg-burgundy/15 selection:text-burgundy">
+
+    <!-- Floating Subtle Petals / Hearts Canvas -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Minimal Ambient Sound Toggle (Top Right) -->
+    <button id="audio-toggle" 
+        onclick="toggleAmbientMusic()" 
+        aria-label="Toggle Soft Music"
+        class="fixed top-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full paper-card text-xs font-sans tracking-wide text-inkLight hover:text-burgundy transition-all duration-300 cursor-pointer">
+        <svg id="sound-icon-off" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+        <svg id="sound-icon-on" class="w-4 h-4 hidden text-burgundy" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <span id="audio-label">Song: Off</span>
+    </button>
+
+    <!-- Subtle Status Notice for song.mp3 -->
+    <div id="audio-notice" class="fixed top-16 right-4 z-50 max-w-xs px-3.5 py-2 rounded-xl paper-card text-[11px] font-sans text-inkLight hidden">
+        <span id="audio-notice-text"></span>
+    </div>
+
+    <!-- Real HTML5 Audio Element for song.mp3 -->
+    <audio id="bg-song" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-lg px-5 py-12 flex flex-col items-center justify-center min-h-screen">
+
+        <!-- ================= SCREEN 1: LANDING / ENVELOPE ================= -->
+        <section id="screen-envelope" class="screen-transition active-screen w-full flex flex-col items-center text-center">
+            
+            <!-- Subtle Date Badge -->
+            <p class="text-[11px] font-sans uppercase tracking-[0.25em] text-inkLight/80 mb-6">
+                19 July 2026 &nbsp;&bull;&nbsp; 19 December 2026
+            </p>
+
+            <!-- Closed Digital Envelope Card -->
+            <div class="relative w-full max-w-sm paper-card rounded-2xl overflow-hidden float-slow mb-8">
+                <!-- Decorative Envelope Flap -->
+                <div class="envelope-flap w-full h-28 sm:h-32 border-b border-gold/20"></div>
+                
+                <!-- Center Wax Seal Button -->
+                <div class="relative -mt-10 flex justify-center">
+                    <button onclick="openEnvelope()" class="wax-seal w-20 h-20 rounded-full flex items-center justify-center text-cream cursor-pointer border-2 border-gold/40" aria-label="Khat Kholein">
+                        <span class="font-display italic text-lg tracking-wider">A&amp;A</span>
+                    </button>
+                </div>
+
+                <!-- Envelope Text Content -->
+                <div class="px-6 pt-5 pb-9">
+                    <h1 class="font-display text-3xl sm:text-4xl text-burgundy font-normal tracking-tight mb-2">
+                        5 Months of Us
+                    </h1>
+                    <p class="font-serif italic text-xl text-inkLight mb-6">
+                        Sirf Aapke Liye, Ajar <span class="text-roseDeep not-italic">❤️</span>
+                    </p>
+                    
+                    <div class="w-12 h-[1px] bg-gold/40 mx-auto mb-6"></div>
+
+                    <button onclick="openEnvelope()" class="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-burgundy text-cream font-sans text-xs uppercase tracking-[0.2em] hover:bg-roseDeep transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer">
+                        Khat Kholein
+                    </button>
+                </div>
+            </div>
+
+            <p class="font-serif italic text-sm text-inkLight/70">
+                Thora sa waqt, thora sa sukoon, aur sirf humari baat...
+            </p>
+        </section>
+
+        <!-- ================= SCREEN 2: STEP-BY-STEP 5 CHAPTERS ================= -->
+        <section id="screen-chapters" class="screen-transition hidden-screen w-full flex flex-col items-center">
+            
+            <!-- Subtle Progress Dots (1 to 5) -->
+            <div class="flex items-center gap-3 mb-8" id="progress-dots" aria-label="Chapter Progress">
+                <span class="dot w-2.5 h-2.5 rounded-full bg-burgundy transition-all duration-500"></span>
+                <span class="dot w-2 h-2 rounded-full bg-gold/40 transition-all duration-500"></span>
+                <span class="dot w-2 h-2 rounded-full bg-gold/40 transition-all duration-500"></span>
+                <span class="dot w-2 h-2 rounded-full bg-gold/40 transition-all duration-500"></span>
+                <span class="dot w-2 h-2 rounded-full bg-gold/40 transition-all duration-500"></span>
+            </div>
+
+            <!-- Diary Chapter Card -->
+            <div class="w-full paper-card rounded-2xl p-8 sm:p-11 text-center relative overflow-hidden min-h-[340px] flex flex-col justify-between">
+                
+                <!-- Delicate top ornament -->
+                <div class="text-gold/60 font-serif text-lg tracking-widest mb-2 select-none">&#10045;</div>
+
+                <!-- Dynamic Chapter Content -->
+                <div id="chapter-content" class="transition-all duration-500 ease-out my-auto">
+                    <p id="chapter-label" class="font-sans text-[11px] uppercase tracking-[0.22em] text-roseDeep/90 mb-3">
+                        1st Month &bull; Shuruaat
+                    </p>
+                    <h2 id="chapter-title" class="font-display text-2xl sm:text-3xl text-burgundy font-normal mb-5">
+                        19 July ka Woh Din
+                    </h2>
+                    <p id="chapter-text" class="font-serif text-xl sm:text-2xl leading-relaxed text-ink font-normal">
+                        19 July se aik naya aur khubsurat safar shuru hua. Aapka meri zindagi mein aana mere liye sab se khoobsurat ehsaas hai.
+                    </p>
+                </div>
+
+                <!-- Navigation Row -->
+                <div class="mt-10 pt-5 border-t border-gold/20 flex items-center justify-between">
+                    <button id="prev-btn" onclick="prevChapter()" class="font-sans text-xs tracking-wider text-inkLight hover:text-burgundy transition-colors px-3 py-2 cursor-pointer invisible">
+                        &larr; Peeche
+                    </button>
+                    
+                    <button id="next-btn" onclick="nextChapter()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-burgundy text-cream font-sans text-xs tracking-[0.15em] uppercase hover:bg-roseDeep transition-all duration-300 shadow-sm hover:shadow cursor-pointer">
+                        Aage Parhein &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 3: FINAL HANDWRITTEN LETTER ================= -->
+        <section id="screen-letter" class="screen-transition hidden-screen w-full flex flex-col items-center">
+            
+            <p class="text-[11px] font-sans uppercase tracking-[0.25em] text-roseDeep mb-5">
+                5th Month Engagement Anniversary
+            </p>
+
+            <!-- Warm Parchment Letter Card -->
+            <article class="w-full paper-card rounded-2xl p-7 sm:p-10 text-left relative">
+                <!-- Decorative corner border line -->
+                <div class="border border-gold/25 rounded-xl p-6 sm:p-8 bg-paper/40">
+                    
+                    <div class="flex justify-between items-baseline border-b border-gold/25 pb-4 mb-6">
+                        <span class="font-serif italic text-lg text-inkLight">19 December 2026</span>
+                        <span class="font-display text-burgundy text-sm tracking-widest uppercase">5 Months</span>
+                    </div>
+
+                    <h2 class="font-display text-2xl sm:text-3xl text-burgundy font-normal mb-5">
+                        Meri Piyari Begum, Ajar,
+                    </h2>
+
+                    <div class="font-serif text-lg sm:text-xl leading-relaxed text-ink space-y-4">
+                        <p>
+                            Pichle har mahine maine aapke liye alag web apps banayin, lekin is 5th month par maine socha ke kisi bhari app ya shor ke bajaye, bilkul sukoon aur saadgi se sirf apne dil ki baat aap se kahoon.
+                        </p>
+                        <p>
+                            19 July se aaj tak ka yeh 5 mahinon ka safar mere liye Allah ka bohot bada inaam hai. Aapki saadgi, aapka khayal rakhne ka andaaz, aur har chhoti baat mein aapki izzat — in sab cheezon ne meri zindagi ko pehle se kahin zyada khoobsurat bana diya hai.
+                        </p>
+                        <p>
+                            Main sirf itna kehna chahta hoon ke aap meri zindagi ka sab se pyara sukoon hain. Allah pak se dua hai ke woh humein hamesha aik doosre ke liye baais-e-rehmat aur khushi banaye rakhe, aur humara yeh rishta hamesha yun hi izzat aur mohabbat ke saath mazboot rahe.
+                        </p>
+                        <p class="text-burgundy italic font-medium pt-1">
+                            5th Month Anniversary bohot mubarak ho, meri piyari Ajar.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-gold/25 flex flex-col items-end">
+                        <p class="font-serif italic text-lg text-inkLight">Hamesha Aapka,</p>
+                        <p class="font-display text-2xl text-burgundy mt-1">Arsam</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Gentle Restart / Re-read Button -->
+            <button onclick="restartStory()" class="mt-8 font-sans text-xs uppercase tracking-[0.2em] text-inkLight hover:text-burgundy transition-colors flex items-center gap-2 cursor-pointer px-4 py-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Dobara Parhein
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- 5 Chapters Data (Respectful Roman Urdu with 'aap') ---
+        const chapters = [
+            {
+                label: "1st Month \u2022 Shuruaat",
+                title: "Aik Naye Safar Ka Aaghaz",
+                text: "19 July se aik naya aur khubsurat safar shuru hua. Aapka meri zindagi mein aana mere liye sab se khoobsurat ehsaas hai."
+            },
+            {
+                label: "2nd Month \u2022 Samajh",
+                title: "Saadgi Aur Izzat",
+                text: "Har guzarte din ke saath maine aapki saadgi, izzat aur pyaari baaton ko aur qareeb se mehsoos kiya."
+            },
+            {
+                label: "3rd Month \u2022 Qurb",
+                title: "Aapki Muskurahat",
+                text: "Aapki aik muskurahat poore din ki thakan door kar deti hai. Aap se baat kiye bina din adhura sa lagta hai."
+            },
+            {
+                label: "4th Month \u2022 Sukoon",
+                title: "Har Khushi Mein Aap",
+                text: "Ab har chhoti khushi mein sab se pehle aapka khayal aata hai. Aap meri zindagi ka sab se pyara sukoon ban chuki hain."
+            },
+            {
+                label: "5th Month \u2022 Aaj",
+                title: "Dua Aur Mohabbat",
+                text: "5 mahine guzar gaye aur har din aapke liye izzat aur mohabbat aur gehri hoti ja rahi hai. Allah humein hamesha saath aur khush rakhe."
+            }
+        ];
+
+        let currentChapterIndex = 0;
+
+        // DOM Elements
+        const screenEnvelope = document.getElementById('screen-envelope');
+        const screenChapters = document.getElementById('screen-chapters');
+        const screenLetter = document.getElementById('screen-letter');
+
+        const chapterContent = document.getElementById('chapter-content');
+        const chapterLabel = document.getElementById('chapter-label');
+        const chapterTitle = document.getElementById('chapter-title');
+        const chapterText = document.getElementById('chapter-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const dots = document.querySelectorAll('#progress-dots .dot');
+
+        // Screen Switcher Helper
+        function showScreen(targetScreen) {
+            [screenEnvelope, screenChapters, screenLetter].forEach(screen => {
+                screen.classList.remove('active-screen');
+                screen.classList.add('hidden-screen');
+            });
+            targetScreen.classList.remove('hidden-screen');
+            targetScreen.classList.add('active-screen');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Open Envelope Action
+        function openEnvelope() {
+            currentChapterIndex = 0;
+            renderChapter(currentChapterIndex);
+            showScreen(screenChapters);
+            // Attempt to start song.mp3 gently when opening the envelope
+            playSongIfReady(true);
+        }
+
+        // Render Current Chapter with Smooth Fade
+        function renderChapter(index) {
+            // Brief fade out
+            chapterContent.style.opacity = '0';
+            chapterContent.style.transform = 'translateY(8px)';
+
+            setTimeout(() => {
+                const chapter = chapters[index];
+                chapterLabel.textContent = chapter.label;
+                chapterTitle.textContent = chapter.title;
+                chapterText.textContent = chapter.text;
+
+                // Update Progress Dots
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.className = 'dot w-6 h-2 rounded-full bg-burgundy transition-all duration-500';
+                    } else if (i < index) {
+                        dot.className = 'dot w-2 h-2 rounded-full bg-roseDeep/60 transition-all duration-500';
+                    } else {
+                        dot.className = 'dot w-2 h-2 rounded-full bg-gold/40 transition-all duration-500';
+                    }
+                });
+
+                // Update Buttons
+                if (index === 0) {
+                    prevBtn.classList.add('invisible');
+                } else {
+                    prevBtn.classList.remove('invisible');
+                }
+
+                if (index === chapters.length - 1) {
+                    nextBtn.innerHTML = 'Aakhri Khat Parhein &rarr;';
+                } else {
+                    nextBtn.innerHTML = 'Aage Parhein &rarr;';
+                }
+
+                // Fade back in
+                chapterContent.style.opacity = '1';
+                chapterContent.style.transform = 'translateY(0)';
+            }, 260);
+        }
+
+        function nextChapter() {
+            if (currentChapterIndex < chapters.length - 1) {
+                currentChapterIndex++;
+                renderChapter(currentChapterIndex);
+            } else {
+                showScreen(screenLetter);
+            }
+        }
+
+        function prevChapter() {
+            if (currentChapterIndex > 0) {
+                currentChapterIndex--;
+                renderChapter(currentChapterIndex);
+            }
+        }
+
+        function restartStory() {
+            currentChapterIndex = 0;
+            showScreen(screenEnvelope);
+        }
+
+        // --- Real HTML5 Audio Player for song.mp3 ---
+        const bgSong = document.getElementById('bg-song');
+        let isSongPlaying = false;
+        let noticeTimeout = null;
+
+        function showAudioNotice(message) {
+            const noticeEl = document.getElementById('audio-notice');
+            const noticeText = document.getElementById('audio-notice-text');
+            if (!noticeEl || !noticeText) return;
+
+            noticeText.textContent = message;
+            noticeEl.classList.remove('hidden');
+
+            if (noticeTimeout) clearTimeout(noticeTimeout);
+            noticeTimeout = setTimeout(() => {
+                noticeEl.classList.add('hidden');
+            }, 4500);
+        }
+
+        function setAudioUiState(playing) {
+            const iconOff = document.getElementById('sound-icon-off');
+            const iconOn = document.getElementById('sound-icon-on');
+            const label = document.getElementById('audio-label');
+
+            isSongPlaying = playing;
+            if (iconOff && iconOn && label) {
+                if (playing) {
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+                    label.textContent = 'Song: On';
+                } else {
+                    iconOff.classList.remove('hidden');
+                    iconOn.classList.add('hidden');
+                    label.textContent = 'Song: Off';
+                }
+            }
+        }
+
+        function pauseSong() {
+            if (!bgSong) return;
+            bgSong.pause();
+            setAudioUiState(false);
+        }
+
+        function playSongIfReady(silent = false) {
+            if (!bgSong) return;
+
+            bgSong.play().then(() => {
+                setAudioUiState(true);
+            }).catch((error) => {
+                setAudioUiState(false);
+                if (!silent) {
+                    showAudioNotice("song.mp3 play nahi ho saka. Check karein ke song.mp3 isi folder mein hai.");
+                }
+                console.warn("Audio playback failed:", error);
+            });
+        }
+
+        function toggleAmbientMusic() {
+            if (!bgSong) return;
+            if (!isSongPlaying) {
+                playSongIfReady(false);
+            } else {
+                pauseSong();
+            }
+        }
+
+        // Sync UI if browser pauses or song encounters a source error
+        bgSong.addEventListener('pause', () => {
+            if (!bgSong.ended) {
+                setAudioUiState(false);
+            }
+        });
+
+        bgSong.addEventListener('error', () => {
+            setAudioUiState(false);
+        });
+
+        // --- Subtle Floating Rose Petals & Soft Hearts on Canvas ---
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                this.size = Math.random() * 5 + 4;
+                this.speedY = Math.random() * 0.45 + 0.25;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.opacity = Math.random() * 0.25 + 0.1;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.015;
+                this.color = Math.random() > 0.5 ? '#C89B9B' : '#8A3B4C';
+                this.isHeart = Math.random() > 0.65;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.2;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                if (this.isHeart) {
+                    // Minimal delicate heart shape
+                    const s = this.size * 0.55;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s);
+                    ctx.bezierCurveTo(-s * 1.5, -s * 0.5, -s * 1.5, -s * 2, 0, -s * 0.8);
+                    ctx.bezierCurveTo(s * 1.5, -s * 2, s * 1.5, -s * 0.5, 0, s);
+                    ctx.fill();
+                } else {
+                    // Soft oval petal
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initPetals() {
+            const count = Math.min(22, Math.floor(window.innerWidth / 55));
+            petals = [];
+            for (let i = 0; i < count; i++) {
+                petals.push(new Petal());
+            }
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function() {
+            initPetals();
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
